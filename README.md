@@ -80,18 +80,3 @@ python -m http.server 8000
 
 Then open http://localhost:8000. You need an internet connection, because the games list loads from Supabase.
 
-## Running the tests
-
-Needs Node.js (version 24 is what CI uses). There are no packages to install.
-
-```
-npm test
-```
-
-## Setting up your own database
-
-1. Create a free Supabase project.
-2. Open the SQL editor and run `database.sql`. You can run it again safely later.
-3. Put your project URL and **publishable** key in `site/supabase-client.js`. Never put the secret key in front-end code.
-
-Supabase pauses free projects after 7 days with no activity. The `keep-supabase-awake.yml` workflow prevents that by making a small request every Monday and Thursday.
