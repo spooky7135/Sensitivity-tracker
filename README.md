@@ -1,7 +1,5 @@
 # Sensitivity Tracker
 
-[![Tests](https://github.com/spooky7135/Sensitivity-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/spooky7135/Sensitivity-tracker/actions/workflows/tests.yml)
-
 Convert your mouse sensitivity from one game to another, so the same hand movement turns you the same distance in every game you play.
 
 **Live site:** https://sensitivity-tracker.spooky7135.workers.dev
@@ -44,8 +42,6 @@ Two games need more than this:
 | Front end | Plain HTML, CSS and JavaScript (no framework, no build step) |
 | Database | [Supabase](https://supabase.com) (PostgreSQL) |
 | Hosting | Cloudflare Workers (static assets), redeployed on every push to `main` |
-| Tests | Node's built-in test runner |
-| Automation | GitHub Actions |
 
 The browser reads the games list straight from Supabase. **Row Level Security** only lets visitors read the tables, so they can't change them. That's why the publishable key in `site/supabase-client.js` is safe to have in public code.
 
@@ -57,16 +53,12 @@ site/                 everything the website serves
   games.html          supported games page
   script.js           converter page logic
   games.js            supported games page logic
-  sens-math.js        all conversion maths (pure functions, tested)
-  game-search.js      the type-to-search game picker (tested)
+  sens-math.js        all conversion maths
+  game-search.js      the type-to-search game picker
   supabase-client.js  connects to the database
   style.css
-tests/                automated tests for sens-math.js and game-search.js
 database.sql          creates the tables, security rules and game data
 design/og-card.html   source for the link preview image
-.github/workflows/
-  tests.yml           runs the tests on every push and pull request
-  keep-supabase-awake.yml  pings the database twice a week
 ```
 
 ## Running it locally
